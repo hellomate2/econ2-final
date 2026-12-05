@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GDP, inflation, and real vs nominal · ECON 2 Final</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="home" href="index.html">ECON 2 Final</a>
+  <nav>
+    <a href="1-short-run.html">Keynesian cross</a>
+    <a href="2-trade.html">Trade</a>
+    <a href="3-labor-capital.html">Labor &amp; capital</a>
+    <a href="4-measuring.html">GDP &amp; inflation</a>
+    <a href="5-growth.html">Growth</a>
+    <a href="6-exchange-rates.html">Exchange rates</a>
+    <a href="7-micro.html">Micro review</a>
+    <a href="mc.html">Multiple choice</a>
+    <a href="finals.html">Practice finals</a>
+    <a href="cheatsheet.html">Cheat sheet</a>
+  </nav>
+</div></header>
+<main>
+  <h1>GDP, inflation, and real vs nominal</h1>
+  <p class="sub">What GDP counts, how prices are measured, and the one formula that turns an old price into today's dollars (the Big Mac question).</p>
+  <div class="pts"><span>On the final: <b>a 2-pt short answer, maybe an MC</b></span><span>Classes <b>17, 18, 19, 22</b></span><span>Read time <b>20 min</b></span></div>
+  <div class="toc"><b>On this page</b><ol>
+    <li><a href="#gdp">What GDP measures</a></li>
+    <li><a href="#three">Three ways to measure GDP: Y = C + I + G + EX − IM</a></li>
+    <li><a href="#real">Nominal vs real GDP, and the GDP deflator</a></li>
+    <li><a href="#cpi">The CPI and the inflation rate</a></li>
+    <li><a href="#convert">Converting a price into today's dollars</a></li>
+    <li><a href="#rate">Real vs nominal interest rates</a></li>
+    <li><a href="#worked">Worked exam question: the Big Mac</a></li>
+    <li><a href="#practice">Practice</a></li>
+    <li><a href="#recap">One-minute recap</a></li>
+  </ol></div>
+
+  <div class="box exam"><span class="t">How it shows up on the final</span><ul>
+    <li>2-point short answer, F25 Q2(a): a Big Mac price rose 3.5 times while the CPI rose 2.5 times. Did its real price rise, fall, or stay the same? This is the most likely question from this page.</li>
+    <li>2-point short answer: convert an old price into today's dollars with the CPI (Cal tuition, a desktop computer, a gallon of gas) and say what the comparison means.</li>
+    <li>2-point MC or short answer: an inflation rate from two CPI numbers, total inflation over several years (it compounds), or real GDP growth from nominal growth and inflation.</li>
+    <li>2-point MC: what GDP is and what it counts, at the level of the definition.</li>
+  </ul></div>
+
+  <h3>Edwards stressed</h3>
+  <ul>
+    <li>The GDP definition, asked at a "not particularly invasive" level (<a href="#gdp">section 1</a>).</li>
+    <li>Y = C + I + G + EX − IM is "the key part for Econ 2", and you must know what each piece is (<a href="#three">section 2</a>).</li>
+    <li>Converting old dollars with price indexes is "fair game" for the final, and so is the Big Mac (<a href="#convert">section 5</a>).</li>
+    <li>Inflation compounds: 3% a year for 4 years is more than 12% (<a href="#cpi">section 4</a>).</li>
+    <li>The details of building price indexes and other measurement minutiae are not on the exam (<a href="#cpi">section 4</a>).</li>
+  </ul>
+
+  <h2 id="gdp">1. What GDP measures</h2>
+  <p><b>Gross domestic product (GDP)</b> is the market value of the final goods and services newly produced in a country during some period of time, usually a year. Edwards' slide lists four key points, and each one tells you what does and does not count:</p>
+  <ul>
+    <li><b>Final</b> goods and services. Steel that Ford buys to build a car is an intermediate good. Its value is already inside the price of the car, so counting it again would count it twice.</li>
+    <li><b>Newly produced.</b> A used car sold this year was counted in the year it was built, so it does not count again.</li>
+    <li><b>Within the country.</b> A TV made in Japan is part of Japan's GDP, not U.S. GDP, even if an American buys it.</li>
+    <li><b>In some period of time</b>, such as 2025.</li>
+  </ul>
+  <p>GDP also measures total income. Divide by the population and you get <b>GDP per person</b>, which is average income. His slide: U.S. GDP is about $30 trillion for 340 million people, about $88,000 per person. That is higher than the average wage because GDP per person also includes capital income like dividends and interest.</p>
+  <div class="box said"><span class="t">What Edwards said</span><p><q>this is kind of illustrative of the kind of level of question we might have in the final exam, not particularly invasive</q><span class="src">Class 18, 0:12:36 (after a poll asking what GDP equals)</span></p><p>For the exam: know the definition and the four key points. No deep measurement puzzles.</p></div>
+
+  <h2 id="three">2. Three ways to measure GDP</h2>
+  <p>Every dollar spent on a new good is a dollar of income to somebody, and it pays for something that was produced. So total spending, total income, and total production are the same number. That gives three ways to measure GDP:</p>
+  <ol>
+    <li><b>Expenditure:</b> add up spending on final goods. Spending is split into consumption (C), investment (I), government purchases (G), and net exports (exports minus imports).</li>
+    <li><b>Production (value added):</b> follow goods through each stage of production and add the value each stage adds.</li>
+    <li><b>Income:</b> add up the income earned from producing new goods and services, which splits into labor income and capital income.</li>
+  </ol>
+  <div class="f">Y = C + I + G + EX − IM</div>
+  <p>C is household spending (lunch in Berkeley, cold medicine). I is investment: new buildings, equipment, and housing, like a new apartment building near campus. G is government purchases, like public school teachers' salaries and police. Imports are subtracted because they were produced abroad: the spending on them shows up inside C, I, or G, and subtracting IM takes it back out.</p>
+  <div class="box said"><span class="t">What Edwards said</span><p><q>that's kind of the key part for Econ 2. It's like, well, you know, C + I + G + EX - IM.</q><span class="src">Class 18, 0:27:46</span></p><p><q>The issue is knowing what each of those pieces are</q><span class="src">Class 18, 0:27:57</span></p><p>He said you can put the formula on your cheat sheet. What he tests is whether you can sort a purchase into the right piece.</p></div>
+
+  <h2 id="real">3. Nominal vs real GDP, and the GDP deflator</h2>
+  <p><b>Nominal</b> means measured in dollars of the time. <b>Real</b> means adjusted for (that is, with the effects of) price changes removed, so it measures quantities of goods and services. Nominal GDP is total cash spending, P × Q. Real GDP is basically just Q.</p>
+  <p>How real GDP is computed: pick a base year and value every year's quantities at base-year prices. A one-good example: an economy makes only pizzas. In 2017 (the base year) it makes 100 pizzas at $10. In 2025 it makes 120 pizzas at $13.</p>
+  <ul>
+    <li>Nominal GDP in 2025 = 120 × $13 = $1,560 (2025 quantities at 2025 prices).</li>
+    <li>Real GDP in 2025 = 120 × $10 = $1,200 (2025 quantities at 2017 prices).</li>
+    <li>Real GDP grew 20% since 2017 (100 to 120 pizzas). Nominal GDP grew 56%, but most of that was just higher prices.</li>
+  </ul>
+  <p>The <b>GDP deflator</b> (the BEA calls it the implicit price deflator) is the price level P that links the two:</p>
+  <div class="f">GDP deflator = nominal GDP ÷ real GDP × 100</div>
+  <p>In the pizza example it is 1,560 ÷ 1,200 × 100 = 130: prices are 30% higher than in the base year. Edwards showed the real U.S. numbers (Class 18, slides 7 to 10):</p>
+  <div class="tw"><table>
+    <tr><th>Year</th><th>Nominal GDP ($ billions)</th><th>Real GDP (billions of 2017 $)</th><th>Deflator</th><th>Real GDP per person</th></tr>
+    <tr><td>2020</td><td>21,375.30</td><td>20,284.50</td><td>105.377</td><td>61,127</td></tr>
+    <tr><td>2021</td><td>23,745.80</td><td>21,556.00</td><td>110.159</td><td>64,829</td></tr>
+    <tr><td>2022</td><td>26,059.70</td><td>22,079.70</td><td>118.026</td><td>66,038</td></tr>
+    <tr><td>2023</td><td>27,825.90</td><td>22,724.10</td><td>122.451</td><td>67,413</td></tr>
+    <tr><td>2024</td><td>29,381.00</td><td>23,394.90</td><td>125.587</td><td>68,789</td></tr>
+    <tr><td>2025</td><td>30,861.30</td><td>23,943.30</td><td>128.893</td><td>70,021</td></tr>
+  </table></div>
+  <figure><!--G:gdp-nom-real--><!--/G--><figcaption>Real GDP sits below nominal GDP every year because it is measured in 2017 dollars, and prices have risen since 2017. The gap grows as prices keep rising. Real GDP per person is real GDP divided by population.</figcaption></figure>
+  <p>Growth rates follow one rule, with X standing for any variable:</p>
+  <div class="f">% change = (X this year − X last year) ÷ X last year × 100</div>
+  <p>Because nominal GDP = P × Q, the growth rates add up: nominal growth ≈ inflation + real growth. From 2024 to 2025, nominal GDP grew 5.0%, the deflator rose 2.6%, and real GDP grew 2.3%.</p>
+  <div class="box said"><span class="t">What Edwards said</span><p><q>The implicit price deflator is uppercase P, if you like. It's the ratio of these two things.</q><span class="src">Class 18, 0:44:58</span></p><p>He then asked: nominal GDP grew 5% and prices grew 2%, so real GDP grew by what? <q>The answer is going to be that real GDP grew by 3%</q> <span class="src">Class 18, 1:01:26</span></p></div>
+
+  <h2 id="cpi">4. The CPI and the inflation rate</h2>
+  <p>The <b>price level</b> is the spending-weighted average price for the average consumer. The most common measure is the <b>Consumer Price Index (CPI)</b>: pick a base year, fix the basket of goods households bought that year, and ask what that same basket costs in a later year:</p>
+  <div class="f">CPI(2022) = [cost of the base-year basket at 2022 prices] ÷ [cost of the same basket at base-year prices] × 100</div>
+  <p>A CPI of 300 means the basket costs three times what it cost in the base year. The F25 final used the standard CPI, where 1982 to 1984 = 100.</p>
+  <p><b>Inflation</b> (written π) is the percentage change in the price level:</p>
+  <div class="f">π = (CPI this year − CPI last year) ÷ CPI last year × 100</div>
+  <p>Example (PS4 Q3c): the CPI rose from 307.8 in 2023 to 315.3 in 2024. 315.3 ÷ 307.8 = 1.024, so inflation was 2.4%.</p>
+  <ul>
+    <li><b>Deflation</b> means inflation is negative: prices on average are falling.</li>
+    <li><b>Disinflation</b> means inflation is falling but still positive: prices are still rising, just more slowly. CPI inflation of 3.7% in Sept 2023 and 3.0% in Sept 2025 is disinflation (PS4 Q3b).</li>
+  </ul>
+  <p>Inflation over several years compounds, like interest. At 3% a year for 4 years, prices rise by a factor of 1.03 × 1.03 × 1.03 × 1.03 = 1.03<sup>4</sup> = 1.1255, so total inflation is about 12.6%, a bit more than 4 × 3% = 12%. Each year's 3% applies to an already higher price.</p>
+  <div class="box said"><span class="t">What Edwards said</span><p><q>a reasonable exam question would be something that kind of looks like this.</q><span class="src">Class 18, 0:53:26</span></p><p>His example: CPI inflation is 3% per year; write an equation for the total increase in consumer prices after 4 years. Writing 4 × 3% = 12% was his "partial or no credit" answer. Full credit is (1.03)<sup>4</sup> − 1, which is greater than 12%.</p><p><q>the compounded growth rate of 3% over 4 years gives you something that's higher than the actual growth rate times the number of years</q><span class="src">Class 18, 1:04:23</span></p></div>
+  <div class="box said"><span class="t">What Edwards said</span><p><q>Modern science gives us good tools to measure inflation, when the basket changes, and the details won't be on the exam.</q><span class="src">Class 18, 0:30:19 (same point in Class 17, 1:11:32)</span></p><p><q>you're unlikely to see any questions that have to do with those, you know, minutiae, really, of macro measurement on the final exam.</q><span class="src">Class 18, 0:16:44</span></p><p>Skip Laspeyres, Paasche, and chaining (his slide says "Not on the exam"). Know the CPI idea, the inflation formula, and the conversion recipe below.</p></div>
+  <div class="box trap"><span class="t">Trap: the headline wording (PS4 Q3c)</span><p>If the CPI went from 307.8 to 315.3, the only safe headline is "Inflation over the past year was 2.4%." "Inflation rose by 2.4%" and "inflation accelerated by 2.4%" describe a change in the inflation rate itself, and you would need last year's inflation rate to know that.</p></div>
+
+  <h2 id="convert">5. Converting a price into today's dollars</h2>
+  <p>A dollar in 1986 bought much more than a dollar today, so you cannot compare $1,296 in 1986 with $17,000 today directly. Convert the old amount into today's dollars by scaling it by how much the price index rose. With P<sub>A</sub> the price index in year A and P<sub>B</sub> the index in year B:</p>
+  <div class="f">$X<sub>B</sub> = $X<sub>A</sub> × (P<sub>B</sub> ÷ P<sub>A</sub>)</div>
+  <p>Same thing written as a ratio: $X<sub>B</sub> ÷ P<sub>B</sub> = $X<sub>A</sub> ÷ P<sub>A</sub>. The amount of purchasing power is the same in both years.</p>
+  <ol class="steps">
+    <li>Write the old price, the old CPI, and the new CPI.</li>
+    <li>Multiply the old price by (new CPI ÷ old CPI). That is the old price in today's dollars.</li>
+    <li>Compare it with today's actual price. If today's price is higher, the real (inflation-adjusted) price rose. If lower, it fell. If equal, it stayed the same.</li>
+    <li>Shortcut when the question gives growth factors (like the Big Mac): compare the price's growth factor with the CPI's growth factor. Price grew more than the CPI means the real price rose.</li>
+    <li>Write one sentence saying what it means: with income that grew at the rate of inflation, you could buy fewer (or more) of the good today.</li>
+  </ol>
+  <p>His F26 example (Class 19, slides 5 to 7): Cal in-state tuition and fees were $1,296 in 1985 to 1986. The CPI was 109.6 in January 1986 and 336.940 in September 2026.</p>
+  <div class="f">$1,296 × (336.940 ÷ 109.6) ≈ $1,296 × 3.074 = $3,984</div>
+  <p>In 2026 to 2027, tuition and fees are $17,000 to $18,000, far above $3,984. So inflation-adjusted tuition is much higher today. The desktop example goes the other way: $4,000 in 1996 (CPI 156.85) is $4,000 × 300.536 ÷ 156.85 ≈ $7,664 in 2023 dollars, and a good desktop costs about $1,000 now, so its real price fell a lot.</p>
+  <div class="box said"><span class="t">What Edwards said</span><p><q>it's using the math of the price indexes, and that's, you know, a fair game kind of thing for the final exam.</q><span class="src">Class 19, 0:46:26 (right after the tuition and desktop examples)</span></p><p><q>The Big Mac stuff and present discounted value, right? We did cover that.</q><span class="src">Class 25, 1:01:12 (review, walking through the F25 final)</span></p></div>
+  <div class="box said"><span class="t">What Edwards said</span><p>A poll asked what a $3 hourly wage in 1990 is in 2025 dollars. <q>because there's been inflation between these two points in time, the past level was higher in today's dollars</q><span class="src">Class 18, 0:59:33</span></p><p>Converting forward to today always makes an old amount bigger when inflation was positive.</p></div>
+  <div class="box trap"><span class="t">Trap</span><p>Dividing the wrong way. The new CPI goes on top when you bring an old price forward to today. Sanity check: with positive inflation, the old price in today's dollars must be larger than the old sticker price. And "the price went up" does not mean "the real price went up": you must compare against the CPI.</p></div>
+
+  <h2 id="rate">6. Real vs nominal interest rates</h2>
+  <p>The same real-vs-nominal idea applies to interest. The <b>nominal interest rate</b> i is what a loan or bank account pays in dollars. The <b>real interest rate</b> r is what it pays after inflation eats into those dollars:</p>
+  <div class="f">r = i − π &nbsp;&nbsp; (equivalently, i = r + π)</div>
+  <p>If a bond pays i = 5% and inflation is π = 3%, your purchasing power grows only 2%. In the Class 22 table, when inflation is 3% the Fed raises the real rate to 3.5%, which means a nominal rate of 3.5% + 3% = 6.5%. When inflation is negative, the minus sign pushes r up, which is why deflation is a problem.</p>
+  <div class="box said"><span class="t">What Edwards said</span><p><q>So the real interest rate is equal to the nominal interest rate minus the rate of inflation.</q><span class="src">Class 22, 0:58:32</span></p><p>About the table's exact numbers, he said they are <q>not important for Econ 2</q> <span class="src">Class 22, 0:55:09</span>. Know r = i − π and the direction of the Fed's response.</p></div>
+
+  <h2 id="worked">7. Worked exam question: the Big Mac (F25 final, Q2a)</h2>
+  <div class="q"><div class="qh"><span class="qn">Q2(a). (2 points)</span><span class="qp">Short answer</span></div>
+  <p>In 2021, The Economist reported that the average price of a Big Mac in the U.S. was $1.60 in 1986 and $5.65 in 2021, or about 3.5 times higher. The CPI was about 110 in 1986 and roughly 271 in 2021, or about 2.5 times higher. Has the price of a Big Mac increased, decreased, or stayed the same in inflation-adjusted real terms? That is, if your income increased at the rate of inflation, could you buy fewer, more, or the same numbers of Big Macs today vs. 1986? Explain.</p>
+  <ol class="steps">
+    <li>Growth factor of the Big Mac price: 5.65 ÷ 1.60 ≈ 3.5.</li>
+    <li>Growth factor of the CPI: 271 ÷ 110 ≈ 2.5.</li>
+    <li>3.5 is bigger than 2.5, so the burger's price outran inflation: the real price increased.</li>
+    <li>Optional check with the recipe: $1.60 × 271 ÷ 110 ≈ $3.94 in 2021 dollars, below the actual $5.65.</li>
+    <li>Answer the "that is" part: an income that only kept up with inflation buys fewer Big Macs today.</li>
+  </ol>
+  <details class="ans"><summary></summary><div class="a"><p>The real price of a Big Mac increased. Prices in general (the CPI) rose by a factor of about 2.5, while the Big Mac rose by a factor of about 3.5. In 1986 dollars that is 3.5 ÷ 2.5 = 1.4, about 40% more. So if your income grew only at the rate of inflation, you could buy fewer Big Macs today than in 1986.</p><span class="full">Full credit (key): "The CPI rose by a factor of 2.5, while the Big Mac rose by a factor of 3.5. Therefore the real price of a Big Mac has increased."</span></div></details></div>
+
+  <h2 id="practice">8. Practice</h2>
+  <div class="row"><button class="btn" id="toggle-all">Show all answers</button></div>
+
+  <div class="q"><div class="qh"><span class="qn">1. (2 points)</span><span class="qp">Multiple choice</span></div>
+  <p>Which of these is counted in U.S. GDP for 2026?</p><ol class="ch" data-correct="3">
+    <li><label><input type="radio"> (i) A 2019 Honda sold by one Berkeley student to another in 2026</label></li>
+    <li><label><input type="radio"> (ii) The steel Ford buys in 2026 to build its 2026 trucks, counted separately from the trucks</label></li>
+    <li><label><input type="radio"> (iii) A haircut given by a barber on Telegraph Avenue in 2026</label></li>
+    <li><label><input type="radio"> (iv) A TV produced in Japan in 2026</label></li></ol>
+  <details class="ans"><summary></summary><div class="a"><p>(iii): a final service, newly produced, in the U.S., in 2026. (i) is a used good, counted in 2019. (ii) is an intermediate good whose value is already in the truck's price. (iv) was produced in Japan, so it is Japan's GDP; in Y = C + I + G + EX − IM it enters C and is subtracted again in IM.</p></div></details></div>
+
+  <div class="q"><div class="qh"><span class="qn">2. (2 points)</span><span class="qp">Multiple choice</span></div>
+  <p>If nominal GDP grew by 5% and prices grew by 2%, then real GDP grew by about</p><ol class="ch" data-correct="2">
+    <li><label><input type="radio"> (i) 7%</label></li>
+    <li><label><input type="radio"> (ii) 3%</label></li>
+    <li><label><input type="radio"> (iii) 2.5%</label></li>
+    <li><label><input type="radio"> (iv) 10%</label></li></ol>
+  <details class="ans"><summary></summary><div class="a"><p>(ii). Nominal GDP = P × Q, so nominal growth ≈ inflation + real growth: 5% ≈ 2% + 3%. (i) adds instead of subtracting. (iii) divides 5 by 2. (iv) multiplies. This was Edwards' own poll in Class 18.</p></div></details></div>
+
+  <div class="q"><div class="qh"><span class="qn">3. (2 points)</span><span class="qp">Multiple choice</span></div>
+  <p>CPI inflation is 3% per year for 4 years. The total increase in consumer prices over the 4 years is</p><ol class="ch" data-correct="3">
+    <li><label><input type="radio"> (i) exactly 12%</label></li>
+    <li><label><input type="radio"> (ii) less than 12%</label></li>
+    <li><label><input type="radio"> (iii) more than 12%, because (1.03)<sup>4</sup> − 1 ≈ 12.6%</label></li>
+    <li><label><input type="radio"> (iv) 3%, because the rate did not change</label></li></ol>
+  <details class="ans"><summary></summary><div class="a"><p>(iii). Inflation compounds: each year's 3% applies to an already higher price level, so the total is 1.03<sup>4</sup> − 1 = 12.55%. (i) is the "partial or no credit" answer Edwards described. (ii) has the direction backwards. (iv) confuses the yearly rate with the total change.</p></div></details></div>
+
+  <div class="q"><div class="qh"><span class="qn">4. (2 points)</span><span class="qp">Multiple choice</span></div>
+  <p>CPI inflation over the 12 months ending in September 2025 was 3.0%, while in September 2023 it was 3.7%. This implies that</p><ol class="ch" data-correct="2">
+    <li><label><input type="radio"> (i) prices are on average falling</label></li>
+    <li><label><input type="radio"> (ii) prices are on average rising, but at a slower rate than before</label></li>
+    <li><label><input type="radio"> (iii) nothing about prices, because this is only information about inflation</label></li>
+    <li><label><input type="radio"> (iv) the economy is in deflation</label></li></ol>
+  <details class="ans"><summary></summary><div class="a"><p>(ii). Inflation of 3.0% is still positive, so prices are still rising, just more slowly than at 3.7%. That is disinflation. (i) and (iv) would need negative inflation. (iii) is wrong because inflation is the growth rate of prices, so it tells you prices rose. (PS4 Q3b.)</p></div></details></div>
+
+  <div class="q"><div class="qh"><span class="qn">5. (2 points)</span><span class="qp">Multiple choice</span></div>
+  <p>The CPI rose to 315.3 in 2024 from 307.8 in 2023 (ratio 1.024). Without further information, which headline is 100% correct?</p><ol class="ch" data-correct="2">
+    <li><label><input type="radio"> (i) "Inflation Rose by 2.4% over the Past Year"</label></li>
+    <li><label><input type="radio"> (ii) "Inflation over the Past Year Was 2.4%"</label></li>
+    <li><label><input type="radio"> (iii) "Inflation Accelerated by 2.4% over the Past Year"</label></li>
+    <li><label><input type="radio"> (iv) "Prices Fell 2.4% over the Past Year"</label></li></ol>
+  <details class="ans"><summary></summary><div class="a"><p>(ii). The price level rose 2.4%, and that rise is the inflation rate. (i) and (iii) say the inflation rate itself went up, which needs the previous year's inflation rate. (iv) has the sign wrong. (PS4 Q3c.)</p></div></details></div>
+
+  <div class="q"><div class="qh"><span class="qn">6. (2 points)</span><span class="qp">Multiple choice</span></div>
+  <p>In 2025, U.S. nominal GDP was $30,861.3 billion and real GDP was $23,943.3 billion in 2017 dollars. The GDP deflator (2017 = 100) is about</p><ol class="ch" data-correct="2">
+    <li><label><input type="radio"> (i) 77.6</label></li>
+    <li><label><input type="radio"> (ii) 128.9</label></li>
+    <li><label><input type="radio"> (iii) 6,918</label></li>
+    <li><label><input type="radio"> (iv) 100, because 2017 is the base year</label></li></ol>
+  <details class="ans"><summary></summary><div class="a"><p>(ii): 30,861.3 ÷ 23,943.3 × 100 = 128.9, matching his slide. Prices were about 29% higher than in 2017. (i) divides real by nominal. (iii) subtracts. (iv) is the deflator in 2017, not 2025.</p></div></details></div>
+
+  <div class="q"><div class="qh"><span class="qn">7. (2 points)</span><span class="qp">Real price rose</span></div>
+  <p>Cal in-state tuition and fees were $1,296 in 1985 to 1986. The CPI was 109.6 in January 1986 and 336.940 in September 2026. In 2026 to 2027, tuition and fees are $17,000 to $18,000. What were 1985 to 1986 tuition and fees in today's dollars? Has the real price of a Berkeley education risen or fallen? Show your work.</p>
+  <textarea placeholder="Your answer"></textarea>
+  <details class="ans"><summary></summary><div class="a"><p>$1,296 × (336.940 ÷ 109.6) = $1,296 × 3.074 ≈ $3,984 in today's dollars. Actual tuition is $17,000 to $18,000, more than four times that, so the inflation-adjusted (real) price has risen a lot. Edwards' explanation in class: much less state support than in the 1980s.</p><span class="full">Full credit: $1,296 × 336.940/109.6 ≈ $3,984 in 2026 dollars; today's $17,000 to $18,000 is far higher, so real tuition rose.</span></div></details></div>
+
+  <div class="q"><div class="qh"><span class="qn">8. (2 points)</span><span class="qp">Real price fell</span></div>
+  <p>In 1981 the average price of a gallon of gasoline was $1.31. The CPI was 91 in 1981 and 315.3 in 2024. What is the 1981 price expressed in 2024 dollars, and how does it compare with today's price of about $3.10? Briefly discuss what this means.</p>
+  <textarea placeholder="Your answer"></textarea>
+  <details class="ans"><summary></summary><div class="a"><p>$1.31 × (315.3 ÷ 91) = $1.31 × 3.465 ≈ $4.54 in 2024 dollars. Today's $3.10 is lower, so the real price of gasoline has fallen since 1981, even though the sticker price more than doubled. A gallon takes a smaller share of an income that kept up with inflation. (PS4 Q3a.)</p><span class="full">Full credit: $1.31 × 315.3/91 ≈ $4.54 &gt; $3.10, so the real price of gas fell.</span></div></details></div>
+
+  <div class="q"><div class="qh"><span class="qn">9. (2 points)</span><span class="qp">Growth factors</span></div>
+  <p>A movie ticket cost $3.50 in 1986 and $11 in 2021. The CPI was about 110 in 1986 and about 271 in 2021. Did the real price of a movie ticket rise, fall, or stay the same? Explain.</p>
+  <textarea placeholder="Your answer"></textarea>
+  <details class="ans"><summary></summary><div class="a"><p>The ticket's price grew by 11 ÷ 3.50 ≈ 3.1 times. The CPI grew by 271 ÷ 110 ≈ 2.5 times. The ticket's price rose faster than prices in general, so its real price rose. Check: $3.50 × 271/110 ≈ $8.62 in 2021 dollars, below the actual $11.</p><span class="full">Full credit: price ×3.1 vs CPI ×2.5, so the real price rose.</span></div></details></div>
+
+  <div class="q"><div class="qh"><span class="qn">10. (2 points)</span><span class="qp">Same real price</span></div>
+  <p>A good cost $2.00 when the CPI was 120 and costs $5.00 now that the CPI is 300. Did its real price rise, fall, or stay the same?</p>
+  <textarea placeholder="Your answer"></textarea>
+  <details class="ans"><summary></summary><div class="a"><p>Price growth factor: 5.00 ÷ 2.00 = 2.5. CPI growth factor: 300 ÷ 120 = 2.5. They are equal, so the price rose exactly with inflation and the real price stayed the same. In today's dollars the old price is $2.00 × 300/120 = $5.00, identical to today's price.</p><span class="full">Full credit: both grew 2.5 times, so the real price is unchanged.</span></div></details></div>
+
+  <div class="q"><div class="qh"><span class="qn">11. (2 points)</span><span class="qp">Converting backward</span></div>
+  <p>How much was $100 in September 2026 dollars (CPI 336.940) worth in January 1986 dollars (CPI 109.6)?</p>
+  <textarea placeholder="Your answer"></textarea>
+  <details class="ans"><summary></summary><div class="a"><p>Now year B is 1986, so multiply by P<sub>1986</sub> ÷ P<sub>2026</sub>: $100 × 109.6 ÷ 336.940 ≈ $32.53. It is smaller, because a 1986 dollar bought about three times as much.</p><span class="full">Full credit: $100 × 109.6/336.940 ≈ $32.53 in 1986 dollars.</span></div></details></div>
+
+  <div class="q"><div class="qh"><span class="qn">12. (2 points)</span><span class="qp">Real growth from the table</span></div>
+  <p>Using Edwards' table, U.S. real GDP was $23,394.9 billion in 2024 and $23,943.3 billion in 2025 (2017 dollars). The deflator was 125.587 and 128.893. Find real GDP growth and inflation measured by the deflator.</p>
+  <textarea placeholder="Your answer"></textarea>
+  <details class="ans"><summary></summary><div class="a"><p>Real growth: (23,943.3 − 23,394.9) ÷ 23,394.9 × 100 ≈ 2.3%. Deflator inflation: (128.893 − 125.587) ÷ 125.587 × 100 ≈ 2.6%. Together they roughly equal nominal growth: 30,861.3 ÷ 29,381.0 − 1 ≈ 5.0%.</p><span class="full">Full credit: real GDP grew about 2.3%; prices (deflator) rose about 2.6%.</span></div></details></div>
+
+  <div class="q"><div class="qh"><span class="qn">13. (2 points)</span><span class="qp">Real interest rate</span></div>
+  <p>A bank pays a nominal interest rate of 4% and inflation is 6%. What is the real interest rate, and what happens to the purchasing power of money in the account?</p>
+  <textarea placeholder="Your answer"></textarea>
+  <details class="ans"><summary></summary><div class="a"><p>r = i − π = 4% − 6% = −2%. The account grows 4% in dollars, but prices grow 6%, so its purchasing power falls about 2% a year.</p><span class="full">Full credit: r = 4% − 6% = −2%; purchasing power falls.</span></div></details></div>
+
+  <h2 id="recap">9. One-minute recap</h2>
+  <ul>
+    <li>GDP = market value of final goods and services newly produced in a country in a period. Used goods, intermediate goods, and foreign production do not count.</li>
+    <li>Spending = income = production. Y = C + I + G + EX − IM.</li>
+    <li>Nominal = current dollars (P × Q). Real = base-year prices (Q). Deflator = nominal ÷ real × 100.</li>
+    <li>Inflation π = (P<sub>new</sub> − P<sub>old</sub>) ÷ P<sub>old</sub>. It compounds: 3% for 4 years is about 12.6%, not 12%.</li>
+    <li>Old price in today's dollars = old price × (CPI now ÷ CPI then). Tuition: $1,296 × 336.940/109.6 ≈ $3,984.</li>
+    <li>Big Mac: price ×3.5 beat CPI ×2.5, so the real price rose and you can buy fewer.</li>
+    <li>Disinflation = inflation falling but positive. r = i − π.</li>
+  </ul>
+
+  <div class="next"><a class="btn" href="3-labor-capital.html">← Previous</a><a class="btn primary" href="5-growth.html">Next →</a></div>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>
