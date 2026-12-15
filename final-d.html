@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ECON 2 practice final D</title>
+<meta name="claude:search" content="A new 60-point, 90-minute practice final exam for an intro economics course, built in the same shape as last year's final. You type answers into boxes, run a countdown timer, then reveal the answer key one question at a time and score yourself. Covers real prices, present value, the Keynesian cross and multiplier, and a tariff with its labor-market effects.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#111,#e9f5ef);--em:#00a86b;--pk:light-dark(#ffd6e0,#4a2430);--card:light-dark(#f5fbf8,#0b2219);--line:light-dark(#cfe5da,#1d4434);--mut:light-dark(#4b5b53,#a9c2b6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--em);color:#fff;padding:28px 16px 22px}
+header .in,main,.bar .in{max-width:880px;margin:0 auto}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 8px;font-weight:800}
+header p{margin:0;max-width:62ch}
+.bar{position:sticky;top:0;z-index:5;background:var(--pk);padding:10px 16px;border-bottom:1px solid var(--line)}
+.bar .in{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+#clock{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums}
+#score{font-weight:600}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border-radius:8px;border:2px solid var(--em);background:var(--bg);color:var(--ink);cursor:pointer}
+button.pri{background:var(--em);color:#fff}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #ff4a8a;outline-offset:2px}
+main{padding:8px 16px 80px}
+h2{font-size:24px;line-height:1.15;margin:40px 0 6px;font-weight:800}
+.setup{background:var(--card);border-left:6px solid var(--em);padding:12px 16px;margin:10px 0 4px;border-radius:0 8px 8px 0}
+.q{border-bottom:1px solid var(--line);padding:18px 0}
+.q .h{font-weight:600;margin-bottom:8px}
+.pts{color:var(--em);font-weight:800}
+textarea{width:100%;min-height:96px;font:16px/1.45 inherit;font-family:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+label.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;cursor:pointer;min-height:44px}
+label.opt:hover{background:var(--card)}
+label.opt input{width:20px;height:20px;margin-top:3px;flex:none}
+label.opt.right{background:#c9f2df;color:#0a3d27}label.opt.wrong{background:#ffd6e0;color:#5a0f24}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.key{display:none;margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.key.on{display:block}
+.key b.k{color:var(--em)}
+.key svg{width:100%;max-width:340px;height:auto;display:block;margin:10px 0;background:var(--bg);border-radius:6px}
+.earn{display:flex;gap:8px;align-items:center;margin-top:10px;font-weight:600}
+.earn input{width:72px;min-height:44px;font:16px inherit;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.draw{font-size:14px;color:var(--mut);margin:4px 0 8px}
+.note{font-size:14px;color:var(--mut)}
+table.d{border-collapse:collapse;margin:8px 0}table.d td{padding:2px 12px 2px 0}
+@media(max-width:600px){#clock{font-size:22px}}
+</style><script data-goatcounter="https://devstudy.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head><body>
+<header><div class="in"><p style="margin:0 0 10px"><a href="finals.html" style="color:#fff">All practice finals</a></p><h1>ECON 2 practice final D</h1>
+<p>A new exam in the same shape as the Fall 2025 final: 60 points, 90 minutes, four parts. Use your cheat sheet and a calculator only. Sketch the graphs on paper. Reveal each answer only after you have written yours.</p></div></header>
+<div class="bar"><div class="in"><span id="clock">90:00</span>
+<span class="row" style="margin:0"><button class="pri" id="go">Start timer</button><button id="reset">Reset timer</button></span>
+<span id="score">Score: 0 / 60</span></div></div>
+<main>
+<p class="note" id="saved">Your answers save on this device as you type.</p>
+<div id="exam"></div>
+<div class="row" style="margin-top:30px"><button id="all">Reveal every answer</button><button id="clear">Clear all my answers</button></div>
+<p class="note" id="clearmsg"></p>
+</main>
+<script>
+{
+const KG=`<svg viewBox="0 0 300 300" aria-label="Keynesian cross graph"><g stroke="currentColor" fill="none" stroke-width="1.5"><path d="M40 20V280H290"/><path d="M40 280L280 40" stroke-dasharray="5 4"/></g>
+<path d="M40 200L280 80" stroke="#00a86b" stroke-width="3"/><path d="M40 220L280 100" stroke="#e0457b" stroke-width="3"/>
+<g fill="currentColor" font-size="12"><text x="44" y="18">PAE</text><text x="262" y="296">Y</text><text x="248" y="34">45°</text>
+<text x="4" y="204">12</text><text x="10" y="224">9</text><text x="244" y="76" fill="#00a86b">PAE</text><text x="244" y="116" fill="#e0457b">PAE'</text>
+<text x="192" y="296">24</text><text x="152" y="296">18</text></g>
+<g stroke="currentColor" stroke-dasharray="3 3"><path d="M200 120V280"/><path d="M160 160V280"/></g>
+<circle cx="200" cy="120" r="5" fill="#00a86b"/><circle cx="160" cy="160" r="5" fill="#e0457b"/></svg>`;
+const TG=`<svg viewBox="0 0 300 300" aria-label="Steel market with world price and tariff"><g stroke="currentColor" fill="none" stroke-width="1.5"><path d="M40 20V280H290"/></g>
+<path d="M40 280L280 40" stroke="#00a86b" stroke-width="3"/><path d="M40 40L280 280" stroke="#2a6fdb" stroke-width="3"/>
+<path d="M40 208H280" stroke="#e0457b" stroke-width="2"/><path d="M40 184H280" stroke="#e0457b" stroke-width="2" stroke-dasharray="6 4"/>
+<g stroke="currentColor" stroke-dasharray="3 3"><path d="M112 208V280M208 208V280M136 184V280M184 184V280"/></g>
+<circle cx="160" cy="160" r="4" fill="currentColor"/>
+<g fill="currentColor" font-size="12"><text x="44" y="18">P ($)</text><text x="262" y="296">Q</text><text x="268" y="40" fill="#00a86b">S</text><text x="268" y="272" fill="#2a6fdb">D</text>
+<text x="10" y="212">30</text><text x="10" y="188">40</text><text x="166" y="156">no trade 50</text>
+<text x="104" y="296">30</text><text x="128" y="296">40</text><text x="176" y="296">60</text><text x="202" y="296">70</text>
+<text x="212" y="204" fill="#e0457b">Pw = 30</text><text x="212" y="180" fill="#e0457b">Pw + tariff = 40</text></g></svg>`;
+const LG=`<svg viewBox="0 0 300 300" aria-label="Steelworker labor market"><g stroke="currentColor" fill="none" stroke-width="1.5"><path d="M40 20V280H290"/></g>
+<path d="M50 250L270 60" stroke="#00a86b" stroke-width="3"/><path d="M50 70L230 260" stroke="#2a6fdb" stroke-width="3"/><path d="M100 70L280 260" stroke="#2a6fdb" stroke-width="3" stroke-dasharray="7 4"/>
+<g stroke="currentColor" stroke-dasharray="3 3"><path d="M40 165H148V280M40 145H171V280"/></g>
+<g fill="currentColor" font-size="12"><text x="44" y="18">Wage</text><text x="232" y="296">Workers</text><text x="252" y="56" fill="#00a86b">S (workers' MC)</text>
+<text x="190" y="276" fill="#2a6fdb">D1</text><text x="262" y="276" fill="#2a6fdb">D2</text><text x="10" y="169">w1</text><text x="10" y="149">w2</text><text x="140" y="296">L1</text><text x="166" y="296">L2</text></g></svg>`;
+const Q=[
+{s:"Warm-up",setup:"Same freebies as every Edwards exam."},
+{id:"w1",p:1,t:"text",q:"Write your name and student ID at the top of each page.",k:"Free point. Do it the second you sit down in D07."},
+{id:"w2",p:1,t:"text",q:"If you could have any superpower for exactly one day, which one would it be? (There are no wrong answers.)",k:"Any answer gets the point. Spend ten seconds, not two minutes."},
+{s:"1. Multiple choice (12 points)",setup:"Pick the one correct answer. 2 points each."},
+{id:"m1",p:2,t:"mc",q:"A bank account pays a nominal interest rate of 6% a year, and inflation is 4% a year. The real interest rate is about",o:["10%","2%","1.5%","-2%"],a:1,k:"Real rate = nominal rate minus inflation = 6% - 4% = 2%. Your purchasing power grows about 2% a year."},
+{id:"m2",p:2,t:"mc",q:"If the exchange rate moves from 0.85 euros per U.S. dollar to 0.95 euros per U.S. dollar, then",o:["The dollar has appreciated and the euro has depreciated","The dollar has depreciated and the euro has appreciated","Both currencies have appreciated","We cannot tell from this information"],a:0,k:"One dollar now buys more euros, so the dollar got stronger (appreciated) and the euro got weaker (depreciated). Check the units: the number is euros per dollar, so a bigger number means a stronger dollar."},
+{id:"m3",p:2,t:"mc",q:"Compared to free trade, a tariff on imported steel",o:["Lowers the domestic price and raises imports","Raises the domestic price, raises domestic production, and reduces imports","Raises the domestic price and raises imports","Has no effect on the domestic price because the world price is fixed"],a:1,k:"The domestic price rises to the world price plus the tariff. Domestic producers supply more, buyers demand less, so imports (the gap between them) shrink."},
+{id:"m4",p:2,t:"mc",q:"A variable that rises during recessions and falls during booms, such as the unemployment rate, is called",o:["Procyclical","Countercyclical","Acyclical","Structural"],a:1,k:"Countercyclical means it moves opposite to GDP. Unemployment goes up when output goes down."},
+{id:"m5",p:2,t:"mc",q:"An increase in the real interest rate tends to",o:["Raise consumption and raise planned investment","Lower consumption and lower planned investment","Raise government purchases","Leave planned aggregate expenditure unchanged"],a:1,k:"A higher real rate makes saving more attractive (less consumption) and makes borrowing for new capital more expensive (less investment), so PAE shifts down. A lower real rate does the opposite: both rise."},
+{id:"m6",p:2,t:"mc",q:"The price elasticity of demand for gasoline is -0.5. If the price of gasoline rises by 10%, the quantity demanded",o:["Rises by 5%","Falls by 5%","Falls by 20%","Falls by 0.5%"],a:1,k:"Percent change in quantity = elasticity x percent change in price = -0.5 x 10% = -5%. Demand is inelastic, so spending on gasoline actually rises."},
+{s:"2. Short answers (10 points)",setup:"Suppose a basic haircut cost $8 in 1990 and $30 in 2025, about 3.75 times higher. Over the same period the consumer price index rose from about 130 to about 325, about 2.5 times higher."},
+{id:"s1",p:2,t:"text",q:"(a) Has the price of a haircut increased, decreased, or stayed the same in real (inflation-adjusted) terms? If your income grew at the rate of inflation, could you buy more, fewer, or the same number of haircuts today? Explain.",k:"The haircut price rose 3.75 times while the general price level rose only 2.5 times, so the <b class=k>real price increased</b>. With income that only kept up with inflation, you could buy <b class=k>fewer</b> haircuts today. (Real 2025 price in 1990 dollars: 30 / 2.5 = $12, more than $8.)"},
+{id:"s2",p:2,t:"text",q:"(b) Could cutting hair be automated in a factory, or is it done by human workers? What does that imply for its marginal cost over time, compared with goods like televisions?",k:"Haircuts are done by <b class=k>human workers</b> one at a time, so productivity barely grows. As wages across the economy rise, the barber's marginal cost rises with them. Factory goods like TVs get cheaper through automation, so their marginal cost and real price fall. That is why labor-heavy services get relatively more expensive."},
+{s:"",setup:"A bond pays fixed amounts F1 in year 1 and F2 in year 2. Its price is its present value: PV = F1/(1+i) + F2/(1+i)². For a unit of capital, each payment is its marginal revenue product, MRPK = MR x MPK."},
+{id:"s3",p:2,t:"text",q:"(c) Suppose the interest rate i falls. What happens to the price of this bond? Explain briefly.",k:"The price <b class=k>rises</b>. A lower i makes the denominators (1+i) smaller, so each future payment is worth more today. Bond prices and interest rates move in opposite directions (and if i rose, the price would fall)."},
+{id:"s4",p:2,t:"text",q:"(d) Suppose F1 = F2 = $110 and i = 10%. What is the price of the bond? Show your work.",k:"PV = 110/1.1 + 110/1.1² = 100 + 90.91 = <b class=k>$190.91</b>."},
+{id:"s5",p:2,t:"text",q:"(e) What happens to the price of a combine harvester (a unit of capital on a farm) if the expected future price of crops falls, for example because of foreign retaliatory tariffs?",k:"The price of the harvester <b class=k>falls</b>. A lower crop price lowers marginal revenue (MR), so MRPK = MR x MPK falls in every future year. Lower future payments mean a lower present value. (The same logic: if future MPK falls, the price of capital falls; if it rises, the price rises.)"},
+{s:"3. The economy in a slowdown: Keynesian cross (24 points)",setup:`Planned aggregate expenditure (PAE), in trillions of dollars:<table class="d"><tr><td>C = 4 + 0.5Y</td><td>PAE = C + I + G + NX</td></tr><tr><td>I = 3</td><td></td></tr><tr><td>G = 4</td><td></td></tr><tr><td>NX = 1</td><td></td></tr></table>`},
+{id:"k1",p:2,t:"text",q:"(a) Combine the terms and find PAE when Y = 0 (the vertical intercept). Show your work.",k:"PAE = 4 + 0.5Y + 3 + 4 + 1 = 12 + 0.5Y. At Y = 0, <b class=k>PAE = 12 trillion</b>."},
+{id:"k2",p:2,t:"text",q:"(b) Set PAE = Y and solve for short-run equilibrium output. Show your work.",k:"Y = 12 + 0.5Y, so 0.5Y = 12, so <b class=k>Y = 24 trillion</b>. Shortcut: Y = intercept / (1 - mpc) = 12 / 0.5 = 24."},
+{id:"k3",p:4,t:"draw",q:"(c) Graph the PAE line and the 45-degree line. Show the equilibrium and label intercepts. (Sketch on paper, then note what you drew.)",k:"45-degree line through the origin. PAE line starts at 12 on the vertical axis with slope 0.5 (flatter than 45 degrees). They cross at Y = 24, PAE = 24. Label the intercept 12, the equilibrium point, and both axes (PAE up, Y across)."+KG},
+{s:"",setup:`Consumer confidence drops and firms cancel projects. In the new situation:<table class="d"><tr><td>C' = 3 + 0.5Y</td><td>PAE' = C' + I' + G + NX'</td></tr><tr><td>I' = 2</td><td></td></tr><tr><td>G = 4</td><td></td></tr><tr><td>NX' = 0</td><td></td></tr></table>`},
+{id:"k4",p:2,t:"text",q:"(d) Combine the terms in PAE' and find its vertical intercept. Show your work.",k:"PAE' = 3 + 0.5Y + 2 + 4 + 0 = 9 + 0.5Y. Intercept: <b class=k>9 trillion</b>."},
+{id:"k5",p:2,t:"text",q:"(e) Set PAE' = Y and solve for the new short-run equilibrium. Show your work.",k:"Y = 9 + 0.5Y, so 0.5Y = 9, so <b class=k>Y = 18 trillion</b>."},
+{id:"k6",p:4,t:"draw",q:"(f) On one graph, draw the original PAE, the new PAE', and the 45-degree line. Show both equilibria and label intercepts.",k:"PAE' is parallel to PAE (same slope 0.5) but 3 lower: intercept 9 instead of 12. Old equilibrium at 24, new one at 18, both on the 45-degree line."+KG},
+{id:"k7",p:2,t:"text",q:"(g) By how much did planned aggregate expenditure change between (a) and (d)? Is it an increase or decrease? Explain what it means and how it shows up on the graph.",k:"<b class=k>Decrease of 3 trillion</b> (12 to 9). Autonomous spending fell: consumers spend 1 trillion less at every income level, investment fell 1, net exports fell 1. On the graph, the whole PAE line shifts <b>down in parallel</b> by 3 at every level of Y."},
+{id:"k8",p:2,t:"text",q:"(h) By how much did GDP change between (a) and (d)? Explain what it means and how it shows up on the graph.",k:"<b class=k>Decrease of 6 trillion</b> (24 to 18). Total output and income fall. On the graph, the equilibrium point slides down the 45-degree line and to the <b>left</b> on the horizontal axis, from 24 to 18."},
+{id:"k9",p:2,t:"text",q:"(i) Are your answers to (g) and (h) the same or different? If different, which is larger and why?",k:"Different: the GDP drop (6) is <b class=k>twice</b> the spending drop (3). This is the <b>multiplier</b>, 1/(1 - mpc) = 1/(1 - 0.5) = 2. Lower spending means lower income for someone, who then consumes half of that lost income less, which lowers someone else's income, and so on. The rounds add up to 3 x 2 = 6."},
+{id:"k10",p:2,t:"text",q:"(j) How big a change in G would fully undo the slowdown? Increase or decrease? Explain.",k:"<b class=k>Increase G by 3 trillion</b> (G = 4 to 7). That lifts the intercept back from 9 to 12, so equilibrium returns to 24. Through the multiplier, +3 in G gives +3 x 2 = +6 in GDP, exactly the amount lost. (Not +6: the multiplier does the rest.)"},
+{s:"4. Steel tariffs and steelworkers (12 points)",setup:"The U.S. domestic steel market (quantities in millions of tons, price in dollars per ton, scaled down to keep the math easy): domestic demand is Qd = 100 - P and domestic supply is Qs = P. The world price of steel is $30, and the U.S. can import as much as it wants at that price."},
+{id:"t1",p:4,t:"draw",q:"(a) Find the no-trade price and quantity. Then, with free trade at the world price of $30, find domestic quantity supplied, quantity demanded, and imports. Show them on a supply and demand graph.",k:"No trade: 100 - P = P, so <b class=k>P = 50, Q = 50</b>. At Pw = 30: Qs = 30, Qd = 70, so <b class=k>imports = 70 - 30 = 40</b>. On the graph, draw a horizontal line at 30 below the no-trade point; imports are the horizontal gap between supply and demand at that price."+TG},
+{id:"t2",p:2,t:"text",q:"(b) The U.S. puts a $10 per ton tariff on imported steel. What are the new domestic price, quantity supplied, quantity demanded, and imports?",k:"Price rises to <b class=k>30 + 10 = $40</b>. Qs = 40, Qd = 60, so <b class=k>imports fall to 20</b>. Domestic production rises by 10 and consumption falls by 10. (Repealing the tariff does exactly the reverse.)"},
+{id:"t3",p:4,t:"draw",q:"(c) Show the labor market for U.S. steelworkers before and after the tariff. Labor supply is workers' marginal cost; labor demand is MRPL = MR x MPL. Show what happens to the wage and employment, and explain.",k:"The tariff raises the price of steel, which raises <b>MR</b> for domestic steel producers. MRPL = MR x MPL rises, so <b class=k>labor demand shifts right</b>. Along an unchanged labor supply curve, the <b class=k>wage rises and employment rises</b> (w1 to w2, L1 to L2). (If the tariff is repealed, demand shifts left and both fall.)"+LG},
+{id:"t4",p:2,t:"text",q:"(d) Who wins and who loses from the tariff? Use the numbers to say whether the U.S. as a whole gains or loses.",k:"Winners: steel producers (producer surplus up by the area from 30 to 40 left of supply = (30 + 40)/2 x 10 = <b class=k>+350</b>) and steelworkers; the government collects tariff revenue 10 x 20 = <b class=k>+200</b>. Losers: steel buyers, including carmakers and their workers (consumer surplus down by (70 + 60)/2 x 10 = <b class=k>-650</b>). Net: 350 + 200 - 650 = <b class=k>-100</b>, the deadweight loss (two triangles of 50 each). The country as a whole loses, even though the steel industry gains."}
+];
+const KEY="econ2-pf2";let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+st.a=st.a||{};st.e=st.e||{};st.r=st.r||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));document.getElementById("saved").textContent="Last saved at "+new Date().toLocaleTimeString([], {hour:"numeric",minute:"2-digit"})+" on this device."}catch(e){document.getElementById("saved").textContent="Saving is off in this browser; your answers will not survive a reload."}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ex=document.getElementById("exam");
+ex.innerHTML=Q.map(x=>{
+ if(x.s!==undefined)return (x.s?`<h2>${x.s}</h2>`:"")+`<div class="setup">${x.setup}</div>`;
+ let body=x.t==="mc"?x.o.map((o,i)=>`<label class="opt" id="${x.id}-l${i}"><input type="radio" name="${x.id}" value="${i}"> <span>(${["i","ii","iii","iv"][i]}) ${o}</span></label>`).join("")
+ :(x.t==="draw"?`<div class="draw">Sketch this on paper. Note your key labels and numbers here.</div>`:"")+`<textarea id="${x.id}-t" aria-label="Your answer"></textarea>`;
+ const earn=x.t==="mc"?"":`<div class="earn">Points I earned <input id="${x.id}-e" type="number" min="0" max="${x.p}" step="0.5" inputmode="decimal"> / ${x.p}</div>`;
+ return `<div class="q"><div class="h"><span class="pts">(${x.p} pt${x.p>1?"s":""})</span> ${x.q}</div>${body}<div class="row"><button data-r="${x.id}">Show answer</button></div><div class="key" id="${x.id}-k"><b>Answer key.</b> ${x.k}${earn}</div></div>`}).join("");
+const items=Q.filter(x=>x.id);
+const mcMark=x=>{const v=st.a[x.id];x.o.forEach((_,i)=>{const l=document.getElementById(`${x.id}-l${i}`);l.classList.remove("right","wrong");if(st.r[x.id]){if(i===x.a)l.classList.add("right");else if(String(i)===v)l.classList.add("wrong")}})};
+const total=()=>{let s=0;items.forEach(x=>{if(x.t==="mc"){if(st.r[x.id]&&st.a[x.id]===String(x.a))s+=x.p}else{const v=parseFloat(st.e[x.id]);if(st.r[x.id]&&!isNaN(v))s+=Math.min(Math.max(v,0),x.p)}});document.getElementById("score").textContent=`Score: ${s} / 60`};
+const reveal=id=>{st.r[id]=true;document.getElementById(id+"-k").classList.add("on");const x=items.find(y=>y.id===id);if(x.t==="mc")mcMark(x);total()};
+items.forEach(x=>{
+ if(x.t==="mc"){document.querySelectorAll(`input[name=${x.id}]`).forEach(r=>{if(st.a[x.id]===r.value)r.checked=true;r.addEventListener("change",()=>{st.a[x.id]=r.value;save();if(st.r[x.id]){mcMark(x);total()}})})}
+ else{const t=document.getElementById(x.id+"-t");t.value=st.a[x.id]||"";t.addEventListener("input",()=>{st.a[x.id]=t.value;save()});
+  const e=document.getElementById(x.id+"-e");e.value=st.e[x.id]||"";e.addEventListener("input",()=>{st.e[x.id]=e.value;save();total()})}
+ if(st.r[x.id])reveal(x.id)});
+ex.addEventListener("click",ev=>{const b=ev.target.closest("[data-r]");if(b){reveal(b.dataset.r);save()}});
+document.getElementById("all").addEventListener("click",()=>{items.forEach(x=>reveal(x.id));save()});
+let armed=false;document.getElementById("clear").addEventListener("click",()=>{const m=document.getElementById("clearmsg");if(!armed){armed=true;m.textContent="Press Clear again to erase every answer and score on this device.";return}
+ st={a:{},e:{},r:{}};try{localStorage.removeItem(KEY)}catch(e){}location.reload()});
+const ck=document.getElementById("clock"),go=document.getElementById("go"),LEN=90*60*1000;
+const tick=()=>{let left=st.t0?LEN-(Date.now()-st.t0):(st.left??LEN);if(left<0)left=0;const m=Math.floor(left/60000),s=Math.floor(left%60000/1000);ck.textContent=`${m}:${String(s).padStart(2,"0")}`+(left===0?" time is up":"");go.textContent=st.t0?"Pause":"Start timer"};
+go.addEventListener("click",()=>{if(st.t0){st.left=LEN-(Date.now()-st.t0);st.t0=null}else{st.t0=Date.now()-(LEN-(st.left??LEN))}save();tick()});
+document.getElementById("reset").addEventListener("click",()=>{st.t0=null;st.left=LEN;save();tick()});
+setInterval(tick,1000);tick();total();
+}
+</script></body></html>
