@@ -44,7 +44,7 @@
 <tr><td>8 Full Fall 2025 final, timed</td><td>90 min</td><td>5:55</td></tr></table>
 <p>Tick "Read it" on each lesson section and "Done" on each practice question as you finish it. The bars here and at the top of every page fill in on their own. Tick the multiple choice and the final here.</p>
 <p>Topics 4 to 7 are shorter: 15 minutes on the lesson and 10 on practice. Do their multiple choice only if you are ahead of the clock. If a question stumps you for more than 3 minutes, open the solution, read it, and move on.</p>
-<div class="bar2"><span id="cnt">6-hour plan: 0% done</span><div class="track"><i id="fill"></i></div><span class="saved" id="saved">Nothing saved yet</span><button class="clr" id="clr">Clear my progress</button></div>
+<div class="bar2"><span id="cnt">6-hour plan: 0% done</span><div class="track"><i id="fill"></i></div><span class="saved" id="saved">Nothing saved yet</span><button class="clr" id="clr">Start fresh: wipe every old ECON answer</button></div>
 <section class="blk"><h2><span class="n">1</span>Keynesian cross and policy</h2><p class="note">Biggest written question. Do every practice question.</p>
 <ol>
 <li><label><span class="pill" data-p="l1">0%</span> <a href="learn-1.html">Learn it: the 20-minute page</a> (20 min)</label></li>
@@ -99,7 +99,7 @@ function upd(){const tk=JSON.parse(localStorage.getItem(TK)||"{}");
   const d=Object.values(tk[pg]||{}).filter(Boolean).length;p.textContent=`${d}/${C[pg]}`;p.classList.toggle("full",d>=C[pg]);});
  const o=window.econ2Overall();document.getElementById("cnt").textContent="6-hour plan: "+o+"% done";document.getElementById("fill").style.width=o+"%";}
 bs.forEach(b=>{b.checked=!!st[b.dataset.k];b.addEventListener("change",()=>{st[b.dataset.k]=b.checked;localStorage.setItem(K,JSON.stringify(st));localStorage.setItem(S,Date.now());note();upd();});});
-document.getElementById("clr").onclick=()=>{if(confirm("Clear all your ticks, on this page and every lesson and practice page?")){localStorage.removeItem(K);localStorage.removeItem(S);localStorage.removeItem(TK);bs.forEach(b=>b.checked=false);note();upd();}};
+document.getElementById("clr").onclick=()=>{if(confirm("Wipe every saved ECON answer, score, and tick on this site? Your Math site is not touched.")){Object.keys(localStorage).forEach(k=>{if(k.startsWith("e2f-")||k.startsWith("econ2-"))localStorage.removeItem(k);});bs.forEach(b=>b.checked=false);note();upd();alert("Done. Everything on the ECON site is blank now.");}};
 window.addEventListener("pageshow",()=>{note();upd();});
 note();upd();
 </script></body></html>
