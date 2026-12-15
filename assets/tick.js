@@ -2,6 +2,8 @@
 (function(){
 const K="econ2-ticks", S="econ2-tonight-saved-at", TK="econ2-tonight";
 const SEL="main h2, main h3, main div.box, main div.q, main div.lc, main div.drill, main div.setup, main figure";
+const load=()=>{try{return JSON.parse(localStorage.getItem(K)||"{}")}catch(e){return{}}};
+const done=(st,p)=>Object.values(st[p]||{}).filter(Boolean).length;
 const page=location.pathname.split("/").pop()||"index.html";
 if(!document.querySelector("main"))return;
 const skip=e=>e.closest("header,.toc,.next,.learnlink,#tkbar,details.ans,.plan,.blockhead,.box.key.learnlink")||e.matches(".keyhead,h3.lt,main>h1");
