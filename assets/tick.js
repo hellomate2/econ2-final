@@ -45,7 +45,7 @@ if(page==="run.html"){
   const fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/3600)+":"+String(Math.floor(s%3600/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");};
   function draw(){const o=get();const left=o.run?o.end-Date.now():o.left;const el=document.getElementById("t6");
     if(left<=0){el.textContent="Time is up";document.getElementById("t6b").textContent="Done";return;}
-    el.textContent=fmt(left)+(o.run?"":" (paused)");document.getElementById("t6b").textContent=o.run?"Pause":(o.left<FULL?"Resume":"Start 6-hour timer");}
+    el.textContent=fmt(left)+(o.run||o.left>=FULL?"":" (paused)");document.getElementById("t6b").textContent=o.run?"Pause":(o.left<FULL?"Resume":"Start 6-hour timer");}
   document.getElementById("t6b").onclick=()=>{const o=get();if(o.run){o.left=o.end-Date.now();o.run=false;}else{o.end=Date.now()+o.left;o.run=true;}put(o);draw();};
   document.getElementById("t6r").onclick=()=>{if(confirm("Reset the 6-hour timer to 6:00:00?")){put({left:FULL,end:0,run:false});draw();}};
   setInterval(draw,1000);draw();
