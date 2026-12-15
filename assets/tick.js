@@ -24,12 +24,12 @@ if(page.startsWith("learn-")) items=[...document.querySelectorAll("div.lc")];
 else{const start=document.getElementById("practice"),end=document.getElementById("recap");
   items=[...document.querySelectorAll("div.q")].filter(q=>start&&(start.compareDocumentPosition(q)&4)&&(!end||(q.compareDocumentPosition(end)&4)));}
 const css=document.createElement("style");
-css.textContent=`.tk{float:right;display:inline-flex;gap:6px;align-items:center;font-weight:700;font-size:.9rem;cursor:pointer;border:2px solid #2f7d4f;color:#2f7d4f;border-radius:8px;padding:4px 10px;background:#fff;margin:0 0 6px 10px;user-select:none}
+css.textContent=`.tk{float:right;display:inline-flex;gap:6px;align-items:center;font-weight:700;font-size:.9rem;cursor:pointer;border:2px solid #2f7d4f;color:#2f7d4f;border-radius:8px;padding:4px 10px;background:var(--panel,#fff);margin:0 0 6px 10px;user-select:none}
 .tk input{width:18px;height:18px;accent-color:#2f7d4f;margin:0}.isdone{border-color:#2f7d4f!important;background:rgba(47,125,79,.07)!important;box-shadow:inset 4px 0 0 #2f7d4f}
 .isdone .tk{background:#2f7d4f;color:#fff}
-#tkbar{position:sticky;top:0;z-index:50;background:#fff;border-bottom:2px solid #2f7d4f;padding:8px 14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-weight:600;font-size:.95rem}
-#tkbar .tr{flex:1;min-width:120px;height:12px;background:#e6e6e6;border-radius:6px;overflow:hidden}#tkbar .tr i{display:block;height:100%;background:#2f7d4f;transition:width .3s}
-#tkbar a{color:#7a5c3e}#tkbar .sv{font-weight:400;color:#666;font-size:.82rem}`;
+#tkbar{position:sticky;top:0;z-index:50;background:var(--bg,#fff);color:var(--ink,#111);border-bottom:2px solid #2f7d4f;padding:8px 14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-weight:600;font-size:.95rem}
+#tkbar .tr{flex:1;min-width:120px;height:12px;background:var(--rule,#e6e6e6);border-radius:6px;overflow:hidden}#tkbar .tr i{display:block;height:100%;background:#2f7d4f;transition:width .3s}
+#tkbar a{color:var(--accent,#7a5c3e)}#tkbar .sv{font-weight:400;color:var(--mute,#666);font-size:.82rem}`;
 document.head.appendChild(css);
 const bar=document.createElement("div");bar.id="tkbar";
 bar.innerHTML=`<span id="tkp">This page: 0%</span><div class="tr"><i id="tkpf"></i></div><span id="tko">6-hour plan: 0%</span><div class="tr"><i id="tkof"></i></div><a href="tonight.html">Back to the plan</a><span class="sv" id="tksv"></span>`;
