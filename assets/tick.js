@@ -34,5 +34,21 @@ items.forEach((el,i)=>{const id=el.id?("#"+el.id):("i"+i);const lab=document.cre
   cb.checked=!!(load()[page]||{})[id];el.classList.toggle("isdone",cb.checked);
   cb.addEventListener("change",()=>{const s=load();s[page]=s[page]||{};if(cb.checked)s[page][id]=true;else delete s[page][id];localStorage.setItem(K,JSON.stringify(s));localStorage.setItem(S,Date.now());el.classList.toggle("isdone",cb.checked);upd();});
   if(el.tagName==="FIGURE"||el.matches("h2,h3"))el.prepend(lab);else el.prepend(lab);});
+
+if(page==="run.html"){
+  const TKEY="econ2-run-timer",FULL=6*3600*1000;
+  const tw=document.createElement("span");tw.style.cssText="display:inline-flex;gap:8px;align-items:center";
+  tw.innerHTML='<span id="t6" style="font-variant-numeric:tabular-nums;font-size:1.15rem;font-weight:800;color:#c23b3b">6:00:00</span><button id="t6b" type="button" style="font-weight:700;border:2px solid #c23b3b;color:#c23b3b;background:transparent;border-radius:8px;padding:2px 10px;cursor:pointer">Start 6-hour timer</button><button id="t6r" type="button" style="font-size:.8rem;border:1px solid var(--rule,#ccc);background:transparent;color:var(--mute,#666);border-radius:6px;padding:2px 8px;cursor:pointer">Reset</button>';
+  bar.prepend(tw);
+  const get=()=>{try{return JSON.parse(localStorage.getItem(TKEY))||{left:FULL,end:0,run:false}}catch(e){return{left:FULL,end:0,run:false}}};
+  const put=o=>localStorage.setItem(TKEY,JSON.stringify(o));
+  const fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/3600)+":"+String(Math.floor(s%3600/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");};
+  function draw(){const o=get();const left=o.run?o.end-Date.now():o.left;const el=document.getElementById("t6");
+    if(left<=0){el.textContent="Time is up";document.getElementById("t6b").textContent="Done";return;}
+    el.textContent=fmt(left)+(o.run?"":" (paused)");document.getElementById("t6b").textContent=o.run?"Pause":(o.left<FULL?"Resume":"Start 6-hour timer");}
+  document.getElementById("t6b").onclick=()=>{const o=get();if(o.run){o.left=o.end-Date.now();o.run=false;}else{o.end=Date.now()+o.left;o.run=true;}put(o);draw();};
+  document.getElementById("t6r").onclick=()=>{if(confirm("Reset the 6-hour timer to 6:00:00?")){put({left:FULL,end:0,run:false});draw();}};
+  setInterval(draw,1000);draw();
+}
 upd();
 })();
